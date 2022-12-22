@@ -5,7 +5,7 @@ Para tener algo en lo que basarnos a la hora de hacer un resumen sobre el estado
  
 ![screencapture-file-C-Mis-Documentos-Uni-Segundo-Metodologia-EspacioJava-Practica-4-ISO2-2022-BC02-Testing-P1-ejercicio1-V-0-0-3-target-site-pmd-html-2022-12-22-03_13_41](https://user-images.githubusercontent.com/92685068/209040202-5beec4e6-c08b-49c0-ada9-cf9f6874bb6f.png)
 
-Empezaremos pues por los defectos que nos ha encontrado este plugin, tenemos únicamente tres que corresponderían a un fallo de escritura de código, paréntesis innecesarios encontrados en tres sitios diferentes.
+Empezaremos pues por los defectos que nos ha encontrado este plugin, tenemos únicamente dos que corresponderían a un fallo de escritura de código, paréntesis innecesarios encontrados en cuatro sitios diferentes y un if que podríamos combinar.
 
 Procedemos ahora con los fallos encontrados por el FindBug
 
@@ -24,9 +24,8 @@ Basándonos en el informe anterior, podemos definir unos cuantos cambiso a lleva
 
 Detectados por PMD:
  * En la clase com.mohacarlos.ejercicio1.Fecha.java
-    * Useless parentheses Line 47
-    * Useless parentheses Line 47
-    * Useless parentheses Line 69
+    * Useless parentheses Line 56
+    * CollapsibleIfStatements Line 39-41
 
 Detectados por FindBugs:
 
@@ -50,28 +49,132 @@ Esta aprobación, qeudará registrada en el siguiente [issue](https://github.com
 ### 2.4-Correcciones
 Aportamos capturas de los cambios propuestos. Como en este caso concreto los cambios a realizar son todos los mismos, pero en distintas clases, pondremos capturas de un ejemplo de cambio en una única clase:
 
-**Detectados por PMD:**
-* En la clase ControlCuentaCorriente.java
-  * Useless parentheses Line 20
+Detectados por PMD:
+ * En la clase com.mohacarlos.ejercicio1.Fecha.java
+    * Useless parentheses Line 56
+
 **Original:**
- 
-![image](https://user-images.githubusercontent.com/115668275/208986155-61a4eef0-ed7e-4925-b7c1-135d2bbbd110.png)
+
+    public boolean determinarAñoBisiesto() {
+        boolean visiesto;
+        if ((this.getAño() % 4 == 0 && this.getAño() % 100 != 0) || this.getAño() % 400 == 0) {
+            visiesto = true;
+        } else {
+            visiesto = false;
+        }
+        return visiesto;
+    }
+}
 
 **Corrección:**
 
-![image](https://user-images.githubusercontent.com/115668275/208986165-2bcf39ca-f109-452b-a938-d27dfda52039.png)
+    public boolean determinarAñoBisiesto() {
+        boolean visiesto;
+        if (this.getAño() % 4 == 0 && this.getAño() % 100 != 0 || this.getAño() % 400 == 0) {
+            visiesto = true;
+        } else {
+            visiesto = false;
+        }
+        return visiesto;
+      }
+    }
 
-Paréntesis innecesarios eliminados en líneas 20, 22 y 24 de la clase ControlCuentaCorriente.java.
+Eliminados paréntesis innecesarios en el método determinarAñoBisiesto de la clase com.mohacarlos.ejercicio1.Fecha.java
 
+    * CollapsibleIfStatements Line 39-41
+
+**Original:**
+
+    public void setMes(int mes) throws ExcepcionFecha {
+        if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+            if (this.dia == 31) {
+                throw new ExcepcionFecha(3);
+            }
+        }
+        this.mes = mes;
+    }
+
+**Corrección:**
+
+    public void setMes(int mes) throws ExcepcionFecha {
+        if (mes == 4 || mes == 6 || mes == 9 || mes == 11 && this.dia == 31) {
+                throw new ExcepcionFecha(3);           
+        }
+        this.mes = mes;
+    }
+
+Hemos conseguido ahora que en vez de dos sentencias if andidadas solo haya una.
+
+Pasamos ahora al segundo cambio:
 
 **Detectados por FindBugs:**
-* En la clase Ahorra_Ahora_que_Puedes.java:
-  * Unreadfield: should this field be static? Line 5
+* En la clase com.mohacarlos.ejercicio1.ExcepcionFecha.java:
+  * Switch statement found in com.mohacarlos.ejercicio1.ExcepcionFecha.getMessage() where default case is missing Line 15-35
 
 **Original:**
 
-![image](https://user-images.githubusercontent.com/115668275/208986435-08c792a6-463c-43bc-bb1f-606640dcfc58.png) 
+    public String getMessage(){
+         
+        String mensaje="";
+        switch(codigoError){
+            case 1:
+                mensaje="Error, el valor del dia debe estar entre 1 y 31";
+                break;
+            case 2:
+                mensaje="Error, los dias de este mes deben ser 31";
+                break;
+            case 3:
+                mensaje="Error, los dias de este mes deben ser 30";
+                break;
+            case 4:
+                mensaje="Error, los dias de este mes deben ser 28";
+                break;
+            case 5:
+                mensaje="Error, los dias de este mes deben ser 29";
+                break;
+            case 6:
+                mensaje="Error, el valor del mes debe estar entre 1 y 12";
+                break;
+            case 7:
+                mensaje="Error, el valor del año debe ser un numero positivo";
+                break;
+        }
+         
+        return mensaje; 
 
 **Corrección:**
  
-![image](https://user-images.githubusercontent.com/115668275/208986455-511bdef7-bb8c-4a0d-a74f-82ec71d5fcfe.png)
+    public String getMessage(){
+         
+        String mensaje="";
+        switch(codigoError){
+            case 1:
+                mensaje="Error, el valor del dia debe estar entre 1 y 31";
+                break;
+            case 2:
+                mensaje="Error, los dias de este mes deben ser 31";
+                break;
+            case 3:
+                mensaje="Error, los dias de este mes deben ser 30";
+                break;
+            case 4:
+                mensaje="Error, los dias de este mes deben ser 28";
+                break;
+            case 5:
+                mensaje="Error, los dias de este mes deben ser 29";
+                break;
+            case 6:
+                mensaje="Error, el valor del mes debe estar entre 1 y 12";
+                break;
+            case 7:
+                mensaje="Error, el valor del año debe ser un numero positivo";
+                break;
+            default:
+            	mensaje="Error, fecha mal introducida";
+            	break;
+        }
+         
+        return mensaje;
+         
+    }
+Con esto habríamos terminado el cambio 2 también. Una vez pasemos de nuevo el testing antes realizado para comprobar que nada ha salido mal y seguimos con el mismo nivel de cobertura, tendremos lista la versión 0.0.4.
