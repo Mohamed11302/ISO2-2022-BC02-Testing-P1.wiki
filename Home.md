@@ -1,7 +1,7 @@
 ## Ejercicio 1
 En este ejercicio se hanencargado de la implmentación:
 * Mohamed Essalhi Ahmayan
-* Carlos FErnández-Aparicio Margotón
+* Carlos Fernández-Aparicio Margotón
 
 Y se han encargado de hacer el testing y el mantenimiento:
 
