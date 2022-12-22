@@ -53,3 +53,4 @@ Modificado determinarAñoBisiesto:
         }
         return visiesto;
         }
+Estos cambios supondrán la **versión 0.0.2** del ejercicio 1, los cambios de a continuación supodnrán la **versión 0.0.3**
