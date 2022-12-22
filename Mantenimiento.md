@@ -1,6 +1,7 @@
 ## 1.Resumen inicial
 Para tener algo en lo que basarnos a la hora de hacer un resumen sobre el estado actual del proyecto, nos iremos al pom, en concreto al site generado por los plugin PMD y BugFinder, adjuntamos las capturas de los siguientes plugins:
-PMD:
+
+**PMD:**
  
 ![image](https://user-images.githubusercontent.com/92685068/209033085-acfbcd12-d84c-45b6-8d27-42425494014f.png)
 
@@ -8,7 +9,7 @@ Empezaremos pues por los defectos que nos ha encontrado este plugin, tenemos ún
 
 Procedemos ahora con los fallos encontrados por el FindBug
 
-FindBug:
+**FindBug:**
   
 ![image](https://user-images.githubusercontent.com/92685068/209032969-cbb41497-4dd1-452e-94e0-c5b4495dcc0f.png)
 
