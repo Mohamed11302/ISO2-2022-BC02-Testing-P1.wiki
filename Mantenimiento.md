@@ -97,7 +97,7 @@ Eliminados paréntesis innecesarios en el método determinarAñoBisiesto de la c
 **Corrección:**
 
     public void setMes(int mes) throws ExcepcionFecha {
-        if (mes == 4 || mes == 6 || mes == 9 || mes == 11 && this.dia == 31) {
+        if ((mes == 4 || mes == 6 || mes == 9 || mes == 11) && this.dia == 31) {
                 throw new ExcepcionFecha(3);           
         }
         this.mes = mes;
@@ -207,3 +207,66 @@ El plan de mantenimiento se ha ejecutado según lo previsto, cada persona encarg
 Hemos realizado un grupo para agrupar los cambios en una sola rama, en este caso los cambios 1 y 2 iban de la mano porque los realizaba un único desarrollador ya que no resultaba en un trabajo muy costoso. Con esto, como habíamos inidicado en el plan, los cambios 1 y 2 constituirán una única versión del código, la 0.0.4.
 
 ### 3.2-Análisis según PMD y BugFinder
+El informe que nos ha generado el código con las nuevas correcciones se encuentra subido en github, sustituyendo al anterior, algunas cosas a destacar es que ya no tendríamos ningún error a resolver:
+
+Duplicados: 
+
+![image](https://user-images.githubusercontent.com/92685068/209046951-f0bd7715-dee7-451b-880d-3c474e3ce460.png)
+
+PMD:
+  
+![image](https://user-images.githubusercontent.com/92685068/209046863-21851ebb-ff4b-4769-a7ee-74c56d3b1fde.png)
+
+FindBugs:
+ 
+![image](https://user-images.githubusercontent.com/92685068/209046904-c814f774-71fc-4c4d-b9a1-a0f9baf3d553.png)
+
+
+Este vacío en esas páginas nos indica que todo el mantenimiento correctivo ha sido llevado a cabo correctamente, pues ya no hay bugs a corregir. Pasamos pues de la rama de cambios a la rama de mantenimiento.
+
+### 3.3-Comparativa con la versión original o primer release
+Como ya tenemos adjutnadas capturas de los dos estados del proyecto, ahora adjuntaremos el site para que se pueda ver una comparativa en profundidad:
+
+* Site inicial (Actualmente en rama main):
+
+  * [Site original](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/main/ejercicio1%20V.0.0.3/target/site/index.html)
+
+* Site posterior al mantenimiento (Actualmente en rama mantenimiento):
+
+  * [Site post-mantenimiento](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/Mantenimiento/ejercicio1%20V.0.0.4/target/site/index.html)
+
+Comprobamos eso sí que tanto las pruebas con jacoco y suefire no han fallado al volverlas a realizar en el mantenimiento, y en este caso podemos ver que siguen igual cerca de un 100% de cobertura y de éxito:
+
+Jacoco:
+[Original](https://htmlpreview.github.io/?https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/main/ejercicio1%20V.0.0.3/target/site/jacoco/index.html)
+
+![image](https://user-images.githubusercontent.com/92685068/209048163-a097f18b-39e3-4ba5-8757-dbf74e759b27.png)
+
+
+[Mantenimiento](https://htmlpreview.github.io/?https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/Mantenimiento/ejercicio1%20V.0.0.4/target/site/jacoco/index.html)
+![image](https://user-images.githubusercontent.com/92685068/209047955-a1f4a914-6c82-493d-82d2-668c0a02c1b6.png)
+
+Surefire:
+
+[Original](https://htmlpreview.github.io/?https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/main/ejercicio1%20V.0.0.3/target/site/surefire-report.html)
+
+![image](https://user-images.githubusercontent.com/92685068/209048261-a2c7bfc8-f868-4896-9f60-422b42c8fabc.png)
+
+[Mantenimiento](https://htmlpreview.github.io/?https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/blob/Mantenimiento/ejercicio1%20V.0.0.4/target/site/surefire-report.html)
+![image](https://user-images.githubusercontent.com/92685068/209048068-7bf35423-bab4-4c7a-941e-d7f97e2f0d75.png)
+
+### 3.4-Estudio resolución de cambios
+
+Finalmente, tras comprobar que todo sigue igual, el testing sigue correcto y se ha llegado al nievel esperado con la mantenibilidad, decidimos hacer un pull request hacia la rama main con la nueva versión y sacaremos otra release asegurándonos de haber cambiado el número del patch a 0.0.4
+
+Esta release será la [siguiente]()
+
+### 3.4-Informe de calidad
+En cuanto a estándares de calidad de lo que más podremos hablar será de mantenibilidad del código y de reducción de bugs. 
+Empezando por el segundo aspecto, hemos visto que en teoría ya no quedaría ningún bug según los plugins que hemos elegido de Maven, con lo que habríamos pasado de tener 3 bugs a 0.
+
+En términos de mantenibilidad nos hemos encontrado con un códigoq ue tal vez fuera más fácilde mantener escrito de distinta manera. SOlo había una clase con muchas líneas de código y muchos métodos, esto útlimo sería unpoco lo único que ayudaría a l mantenimiento. PAra ayudar a este estándar hemos creado un par de métodos dos que simplifican las cosas. Cierto es que hay ceitas variables globales qeu ayudan a la hora de tener que hacer un cambio para todo el código. En resumen, tenemos un código que, no siendo el código más mantenible del mundo, es aceptable.
+
+
+
+
