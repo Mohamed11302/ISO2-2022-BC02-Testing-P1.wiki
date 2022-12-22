@@ -1,5 +1,5 @@
 ## Ejercicio 1
-En este ejercicio se han encargado de la implmentación:
+En este ejercicio se han encargado de la implementación:
 * Mohamed Essalhi Ahamyan
 * Carlos Fernández-Aparicio Margotón
 
