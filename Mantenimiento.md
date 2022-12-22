@@ -48,3 +48,30 @@ No obstante estos dos cambios correpsodnerána la msima versión del código igu
 Esta aprobación, qeudará registrada en el siguiente [issue](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/issues/1)
 
 ### 2.4-Correcciones
+Aportamos capturas de los cambios propuestos. Como en este caso concreto los cambios a realizar son todos los mismos, pero en distintas clases, pondremos capturas de un ejemplo de cambio en una única clase:
+
+**Detectados por PMD:**
+* En la clase ControlCuentaCorriente.java
+  * Useless parentheses Line 20
+**Original:**
+ 
+![image](https://user-images.githubusercontent.com/115668275/208986155-61a4eef0-ed7e-4925-b7c1-135d2bbbd110.png)
+
+**Corrección:**
+
+![image](https://user-images.githubusercontent.com/115668275/208986165-2bcf39ca-f109-452b-a938-d27dfda52039.png)
+
+Paréntesis innecesarios eliminados en líneas 20, 22 y 24 de la clase ControlCuentaCorriente.java.
+
+
+**Detectados por FindBugs:**
+* En la clase Ahorra_Ahora_que_Puedes.java:
+  * Unreadfield: should this field be static? Line 5
+
+**Original:**
+
+![image](https://user-images.githubusercontent.com/115668275/208986435-08c792a6-463c-43bc-bb1f-606640dcfc58.png) 
+
+**Corrección:**
+ 
+![image](https://user-images.githubusercontent.com/115668275/208986455-511bdef7-bb8c-4a0d-a74f-82ec71d5fcfe.png)
