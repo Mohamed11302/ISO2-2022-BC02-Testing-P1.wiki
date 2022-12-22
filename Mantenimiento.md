@@ -267,6 +267,15 @@ Empezando por el segundo aspecto, hemos visto que en teoría ya no quedaría nin
 
 En términos de mantenibilidad nos hemos encontrado con un códigoq ue tal vez fuera más fácilde mantener escrito de distinta manera. SOlo había una clase con muchas líneas de código y muchos métodos, esto útlimo sería unpoco lo único que ayudaría a l mantenimiento. PAra ayudar a este estándar hemos creado un par de métodos dos que simplifican las cosas. Cierto es que hay ceitas variables globales qeu ayudan a la hora de tener que hacer un cambio para todo el código. En resumen, tenemos un código que, no siendo el código más mantenible del mundo, es aceptable.
 
+## 3.5 Confirmación planificación
+
+El resultado temporal final ha sido el siguiente que se nos detalla en los [insigths](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/network) de github:
+
+![image](https://user-images.githubusercontent.com/92685068/209048691-616a9fe2-c4dc-408c-8892-8b8da55b7dcf.png)
+
+Como se puede comprobar, empeszamos el día 22 con el mantenimiento y lo acabamos el mismo día, todo conforme a la planificación. Con todo esto, damos por finalizado el mantenimiento.
+
+
 
 
 
