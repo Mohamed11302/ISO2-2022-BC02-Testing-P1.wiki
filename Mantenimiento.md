@@ -23,12 +23,28 @@ Basándonos en el informe anterior, podemos definir unos cuantos cambiso a lleva
 
 
 Detectados por PMD:
- * En la clase ControlCuentaCorriente.java
+ * En la clase com.mohacarlos.ejercicio1.Fecha.java
     * Useless parentheses Line 47
     * Useless parentheses Line 47
     * Useless parentheses Line 69
 
 Detectados por FindBugs:
 
-* En la clase [com.mohacarlos.ejercicio1.ExcepcionFecha](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/wiki/Mantenimiento/_edit#com.mohacarlos.ejercicio1.ExcepcionFecha).java:
-  * Unreadfield: should this field be static? Line 5
+* En la clase com.mohacarlos.ejercicio1.ExcepcionFecha.java:
+  * Switch statement found in com.mohacarlos.ejercicio1.ExcepcionFecha.getMessage() where default case is missing Line 15-35
+
+### 2.2-Análisis viabilidad
+
+Entendemos que este tipo de cambio es un cambio menor dentro del proyecto, pues consiste en modificar únicamente unas pocas líneas de código, en algunas de hecho solo hay que borrar paréntesis. Pensamos que como mucho este cambio nos llevaría como pareja, una hora trabajando, es por ello por lo que vemos viable realizar todos los cambios que nos han sido propuestos en los informes. 
+Procedemos ahora a la aprobación de los cambios.
+
+### 2.3-Registro de aprobación de cambios
+
+En este caso los encargados del mantenimiento aprobamos todos los cambios propuestos en el informe mencionados en el punto 2.1 de resumen inicial.
+
+Para poder hacerlos todos y teniendo en cuenta que el mismo desarrollador se va a encargar de los mismos cambios, vamos a separar todos los bugs en dos cambios, los bugs de la calse fecha se corregiránen el **cambio 1** y los bugs de la ExcecpcionFecha.java se corregirán en el **cambio 2**
+
+No obstante estos dos cambios correpsodnerána la msima versión del código igualmente, que correspondería a Ejercicio 1.v.0.0.3
+Esta aprobación, qeudará registrada en el siguiente [issue](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/issues/1)
+
+### 2.4-Correcciones
