@@ -259,7 +259,7 @@ Surefire:
 
 Finalmente, tras comprobar que todo sigue igual, el testing sigue correcto y se ha llegado al nievel esperado con la mantenibilidad, decidimos hacer un pull request hacia la rama main con la nueva versión y sacaremos otra release asegurándonos de haber cambiado el número del patch a 0.0.4
 
-Esta release será la [siguiente]()
+Esta release será la [siguiente](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/releases/tag/Release-ejercicio1V.0.0.4)
 
 ### 3.4-Informe de calidad
 En cuanto a estándares de calidad de lo que más podremos hablar será de mantenibilidad del código y de reducción de bugs. 
