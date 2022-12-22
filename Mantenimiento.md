@@ -178,3 +178,32 @@ Pasamos ahora al segundo cambio:
          
     }
 Con esto habríamos terminado el cambio 2 también. Una vez pasemos de nuevo el testing antes realizado para comprobar que nada ha salido mal y seguimos con el mismo nivel de cobertura, tendremos lista la versión 0.0.4.
+
+### 2.5-Prioridad asignada 
+En un principio, como son pocos cambios y todos de poca relevancia a nivel de cambios sustanciales dentro del código, todos tendrán asignada la misma prioridad, que llamaremos 1. Así pues se puede proceder a asignar Cargos
+
+### 2.6-Asignación responsabilidades
+
+Abrimos los issues correspondientes a Diego Cordero para cambiar el código, Alejandro Medina para hacer el pull request correspondiente.
+Además dentro de los issues, abriremos los correspondientes para aprobar los cambios realizados.
+
+* [Issue](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/issues/1) Aprobación cambios
+* [Issue](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/issues/2) realización cambio 1
+* [Issue](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/issues/4) realización cambio 2
+
+
+El día 22 de Diciembre se comienza con el Mantenimiento, y se espera no tardar más de un día laboral, con lo que este mantenimiento debería **finalizar el día 22 de Diciembre también**
+
+### 2.7-Explicación cambios realizados
+De los cambios realizados poco más hay que explicar al margen de lo que ya nos dice el propio informe. En el caso de los cambios propuestos por PMD nos encontramos con un mantenimiento correctivo corrigiendo el uso de paréntesis en varias decisiones que potencialmente podría haber causado fallos en un futuro. También realizamos un cambio a la hora de quitar un if anidado y convertirlo en parte de la condición anterior, esto sería correctivo también y nos ayuda a optimizar el código.
+
+En el caso de cambios propuestos por FindBug nos encontramos ante el mismo tipo de mantenimiento entre correctivo y preventivo, pues es algo que se debería haber hecho pero como no se ha hecho nos podría afectar en un futuro cercano y lo corregimos para evitarlo. En este caso se trata de una cláusula switch que no tiene su parte de default, con lo que al estar esta parte dentro de las normas de programación limpias, lo consideraremos un mantenimiento correctivo al haber tenido que estar hecho desde un principio.
+
+## 3-Informe de la ejecución
+A continuación, adjuntamos un resumen de la ejecución del plan de mantenimiento realizado en el punto anterior
+### 3.1-Resumen de la ejecución del plan de mantenimiento
+El plan de mantenimiento se ha ejecutado según lo previsto, cada persona encargada se ha hecho cargo de su trabajo en el tiempo estimado o menos. En el caso de los cambios en el código no fue necesaria ni una hora por esto la ejecución de este plan no ha durado más de un día laboral, con lo que se sigue con el plan de acabar el día 22 de Diciembre.
+
+Hemos realizado un grupo para agrupar los cambios en una sola rama, en este caso los cambios 1 y 2 iban de la mano porque los realizaba un único desarrollador ya que no resultaba en un trabajo muy costoso. Con esto, como habíamos inidicado en el plan, los cambios 1 y 2 constituirán una única versión del código, la 0.0.4.
+
+### 3.2-Análisis según PMD y BugFinder
