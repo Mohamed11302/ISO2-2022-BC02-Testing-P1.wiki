@@ -20,3 +20,15 @@ Basándonos en lo que el plugin “BugFinder” nos dice tenemos otro defecto, s
 Ahora que ya tenemos un informe en el que basarnos y posibles errores que corregir, pasamos a la elaboración del plan de mantenimiento.
 ### 2.1-Cambios posibles
 Basándonos en el informe anterior, podemos definir unos cuantos cambiso a llevar cabo, esots los divideremos en dos categorías según el plugin que los ha detectado.
+
+
+Detectados por PMD:
+ * En la clase ControlCuentaCorriente.java
+    * Useless parentheses Line 47
+    * Useless parentheses Line 47
+    * Useless parentheses Line 69
+
+Detectados por FindBugs:
+
+* En la clase [com.mohacarlos.ejercicio1.ExcepcionFecha](https://github.com/Mohamed11302/ISO2-2022-BC02-Testing-P1/wiki/Mantenimiento/_edit#com.mohacarlos.ejercicio1.ExcepcionFecha).java:
+  * Unreadfield: should this field be static? Line 5
