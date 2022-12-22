@@ -3,7 +3,7 @@ Para tener algo en lo que basarnos a la hora de hacer un resumen sobre el estado
 
 **PMD:**
  
-![image](https://user-images.githubusercontent.com/92685068/209033085-acfbcd12-d84c-45b6-8d27-42425494014f.png)
+![screencapture-file-C-Mis-Documentos-Uni-Segundo-Metodologia-EspacioJava-Practica-4-ISO2-2022-BC02-Testing-P1-ejercicio1-V-0-0-3-target-site-pmd-html-2022-12-22-03_13_41](https://user-images.githubusercontent.com/92685068/209040202-5beec4e6-c08b-49c0-ada9-cf9f6874bb6f.png)
 
 Empezaremos pues por los defectos que nos ha encontrado este plugin, tenemos únicamente tres que corresponderían a un fallo de escritura de código, paréntesis innecesarios encontrados en tres sitios diferentes.
 
